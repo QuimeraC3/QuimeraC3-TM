@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Obra en preparación del Dr.C. Cesar Cerezo Camacho. La edición definitiva une el marco conceptual de la edición corregida y aumentada con el análisis frase">
+    <title>La Guía ATA • Quimera — Traducción Médica</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --accent: #d97706;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* NAVEGACIÓN SUPERIOR */
+        .top-bar {
+            background-color: #0b1329;
+            padding: 0.85rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .top-bar-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            color: #ffffff;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            transition: color 0.2s ease;
+        }
+
+        .brand-logo:hover {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* ENCABEZADO CON IMAGEN DE FONDO */
+        header {
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.10)), url('Quimera.webp');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 5rem 3rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .vol-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: .35rem 1.2rem;
+            border-radius: 9999px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        header h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+            color: #ffffff;
+            text-align: right;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: #ffffff;
+            font-weight: 500;
+            max-width: 850px;
+            margin: 0 0 0 auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+            text-align: right;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        .section-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.85rem;
+            color: var(--text-main);
+            margin-bottom: 1.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* GRID DE MÓDULOS / SERIES PEDAGÓGICAS */
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .series-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .series-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .series-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .series-card h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.25rem;
+            line-height: 1.4;
+        }
+
+        .series-card h3 a {
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            transition: color 0.2s ease;
+        }
+
+        .series-card h3 a:hover {
+            color: var(--primary-hover);
+        }
+
+        .series-card h3 a span {
+            font-family: sans-serif;
+            font-size: 1.2rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                padding: 3.5rem 1.5rem;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+            header p {
+                font-size: 0.95rem;
+            }
+            .top-bar-container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background-color: #0f172a;
+            color: #ffffff;
+            font-size: 0.875rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            color: #ffffff;
+        }
+    
+        /* ====== PÁGINAS DE CONTENIDO (módulos, series y secciones) ====== */
+        .crumbs { font-size: .85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+        .crumbs a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .crumbs a:hover { text-decoration: underline; }
+        .intro { background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--primary); border-radius: 12px; padding: 1.5rem 1.75rem; box-shadow: var(--shadow); margin-bottom: 2rem; }
+        .intro p { color: var(--text-main); font-size: 1.05rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+        .chip { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .3rem .75rem; border-radius: 9999px; background: #ecfdf5; color: var(--primary); border: 1px solid #a7f3d0; }
+        .chip.amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .hint { font-size: .85rem; color: var(--text-muted); margin: 0 0 1rem; font-style: italic; }
+        .fold { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 1rem; overflow: hidden; }
+        .fold-h { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 1.5rem; background: none; border: 0; cursor: pointer; text-align: left; font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; font-weight: 700; color: var(--text-main); }
+        .fold-h:hover, .fold-h:focus-visible { color: var(--primary); outline: none; }
+        .fold-h .num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: .75rem; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-right: .75rem; }
+        .fold-h .ico { font-family: sans-serif; font-size: 1.1rem; color: var(--primary); transition: transform .25s ease; flex: none; }
+        .fold.open .fold-h .ico { transform: rotate(90deg); }
+        .fold-b { padding: 0 1.75rem 1.5rem; }
+        .js .fold:not(.open) .fold-b { display: none; }
+        .fold-b p { margin-bottom: .85rem; color: var(--text-main); }
+        .fold-b ul, .fold-b ol { margin: 0 0 1rem 1.35rem; }
+        .fold-b li { margin-bottom: .45rem; }
+        .fold-b h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; color: var(--primary); margin: 1.1rem 0 .35rem; }
+        .fold-b a { color: var(--primary); font-weight: 600; }
+        .units { list-style: none; margin: 0 !important; counter-reset: u; }
+        .units li { position: relative; padding: .8rem 0 .8rem 3rem; border-bottom: 1px dashed var(--border-color); counter-increment: u; }
+        .units li:last-child { border-bottom: 0; }
+        .units li::before { content: counter(u, decimal-leading-zero); position: absolute; left: 0; top: .8rem; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: .8rem; }
+        .units b { display: block; color: var(--text-main); }
+        .units span { color: var(--text-muted); }
+        .q-box { background: #0b1329; color: #f8fafc; border-radius: 10px; padding: 1.1rem 1.3rem; margin: .5rem 0 1rem; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; font-style: italic; }
+        .q-box small { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-style: normal; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fcd34d; margin-bottom: .35rem; }
+        .vol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .9rem; margin: .5rem 0 1rem; }
+        .vol { border: 1px solid var(--border-color); border-radius: 10px; padding: 1rem 1.1rem; background: #f8fafc; }
+        .vol .k { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+        .vol b { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1rem; margin: .2rem 0 .35rem; color: var(--text-main); }
+        .vol small { color: var(--text-muted); font-size: .78rem; }
+        .phases { list-style: none; margin: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .75rem; }
+        .phases li { border-left: 3px solid var(--primary); background: #f8fafc; padding: .65rem .9rem; border-radius: 0 8px 8px 0; margin: 0 !important; }
+        .phases b { color: var(--primary); }
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; }
+        .links-grid a { display: block; text-decoration: none; border: 1px solid var(--border-color); border-radius: 10px; padding: .85rem 1rem; color: var(--text-main) !important; font-weight: 500 !important; background: #fff; transition: border-color .2s ease, transform .2s ease; }
+        .links-grid a:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .links-grid a small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+        .tbl { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .95rem; }
+        .tbl th, .tbl td { border: 1px solid var(--border-color); padding: .6rem .75rem; text-align: left; vertical-align: top; }
+        .tbl th { background: #f1f5f9; font-weight: 700; }
+        .note { font-size: .85rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: .75rem; margin-top: .75rem; }
+        .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+        .pager a { text-decoration: none; color: var(--primary); font-weight: 600; border: 1px solid var(--border-color); background: #fff; border-radius: 10px; padding: .7rem 1rem; box-shadow: var(--shadow); max-width: 48%; }
+        .pager a:hover { border-color: var(--primary); }
+        .pager small { display: block; color: var(--text-muted); font-weight: 500; font-size: .75rem; }
+        /* Patrón de índice: tecleo carácter por carácter con cursor parpadeante */
+        .tw-wait { visibility: hidden; }
+        .tw-cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--primary); animation: twBlink 1s steps(1) infinite; }
+        @keyframes twBlink { 50% { opacity: 0; } }
+        @media (max-width: 640px) {
+            .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+            .tbl tr:first-child { display: none; }
+            .tbl tr { border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: .75rem; padding: .35rem 0; background: #fff; }
+            .tbl td { border: 0; padding: .35rem .85rem; }
+            .tbl td[data-label]::before { content: attr(data-label); display: block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+        }
+        @media (max-width: 768px) { .fold-h { font-size: 1.1rem; padding: 1rem 1.1rem; } .fold-b { padding: 0 1.1rem 1.2rem; } .pager a { max-width: 100%; } }
+        @media print { .js .fold:not(.open) .fold-b { display: block; } .tw-cursor { display: none; } }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación Superior -->
+    <nav class="top-bar">
+        <div class="top-bar-container">
+            <a href="https://quimerac3.github.io/" class="brand-logo">QUIMERA - Inicio General</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Traducción Médica</a></li>
+                <li><a href="https://quimerac3.github.io/QuimeraC3-IM/index.html">Interpretación Médica</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Encabezado Principal con Imagen de Fondo -->
+    <header>
+        <span class="vol-badge">&bull; TRADUCCIÓN MÉDICA &bull;</span>
+        <h1>GUÍA BIDIRECCIONAL AVANZADA DE<br>PREPARACIÓN PARA LA CERTIFICACIÓN ATA</h1>
+        <p>Pasajes de práctica, criterios de evaluación y análisis de errores.</p>
+    </header>
+
+    <main class="container">
+        <p class="crumbs"><a href="index.html">Traducción Médica</a> &rsaquo; La Guía ATA</p>
+        <div class="intro">
+            <p><b>Obra en preparación</b> del Dr.C. Cesar Cerezo Camacho. La edición definitiva une el marco conceptual de la edición corregida y aumentada con el análisis frase por frase de la primera edición, ampliado a la extensión real del examen.</p>
+            <div class="chips"><span class="chip">15 capítulos · 5 partes</span><span class="chip">Inglés ⇄ español</span><span class="chip amber">En preparación</span></div>
+        </div>
+        <p class="hint">Toca cada encabezado para desplegar su contenido.</p>
+            <section class="fold" id="proposito">
+                <button type="button" class="fold-h"><span><span class="num">01</span>Propósito de la obra</span><span class="ico" aria-hidden="true">&#9656;</span></button>
+                <div class="fold-b">
+                    <p>La certificación de la American Translators Association no evalúa solamente lo que el candidato sabe de sus idiomas de trabajo, sino lo que es capaz de hacer con ese conocimiento en condiciones controladas y con tiempo limitado. La Guía está diseñada para desarrollar esas competencias:</p><ul><li>identificar patrones recurrentes de error;</li><li>comprender cómo cada decisión afecta la calidad final del texto;</li><li>desarrollar hábitos sistemáticos de revisión;</li><li>mejorar la precisión terminológica y lingüística;</li><li>justificar las decisiones de traducción;</li><li>aplicar control de calidad bajo restricciones de tiempo.</li></ul><div class="q-box"><small>Principio de la obra</small>La traducción profesional exige juicio, criterio y adaptación constante al contexto: no fórmulas mecánicas ni listas de soluciones universales.</div>
+                </div>
+            </section>
+            <section class="fold" id="estructura">
+                <button type="button" class="fold-h"><span><span class="num">02</span>Estructura de la edición definitiva</span><span class="ico" aria-hidden="true">&#9656;</span></button>
+                <div class="fold-b">
+                    <h3>Parte I · Fundamentos de la evaluación ATA</h3><table class="tbl"><tr><th>Capítulo</th><th>Título</th><th>Estado</th></tr><tr><td data-label="Capítulo">01</td><td data-label="Título">Comprender la evaluación ATA</td><td data-label="Estado">Escrito · falta la sección C del material complementario</td></tr><tr><td data-label="Capítulo">02</td><td data-label="Título">Estrategias de revisión y control de calidad</td><td data-label="Estado">Escrito · faltan las secciones D, F y G</td></tr><tr><td data-label="Capítulo">03</td><td data-label="Título">La traducción como toma de decisiones</td><td data-label="Estado">Escrito · faltan las secciones C a G</td></tr></table><h3>Parte II · Problemas de transferencia entre inglés y español</h3><table class="tbl"><tr><th>Capítulo</th><th>Título</th><th>Estado</th></tr><tr><td data-label="Capítulo">04</td><td data-label="Título">Equivalencia y transferencia del significado</td><td data-label="Estado">En preparación</td></tr><tr><td data-label="Capítulo">05</td><td data-label="Título">Gramática y sintaxis contrastivas</td><td data-label="Estado">En preparación</td></tr><tr><td data-label="Capítulo">06</td><td data-label="Título">Terminología, registro y estilo</td><td data-label="Estado">En preparación</td></tr><tr><td data-label="Capítulo">07</td><td data-label="Título">Falsos amigos, calcos y préstamos</td><td data-label="Estado">En preparación</td></tr><tr><td data-label="Capítulo">08</td><td data-label="Título">Cohesión, coherencia y convenciones de género</td><td data-label="Estado">En preparación</td></tr></table><h3>Parte III · Calidad del texto meta</h3><table class="tbl"><tr><th>Capítulo</th><th>Título</th><th>Estado</th></tr><tr><td data-label="Capítulo">09</td><td data-label="Título">Ortotipografía y convenciones de escritura</td><td data-label="Estado">En preparación</td></tr><tr><td data-label="Capítulo">10</td><td data-label="Título">Control de calidad con los recursos permitidos</td><td data-label="Estado">En preparación</td></tr></table><h3>Parte IV · Pasajes de práctica</h3><table class="tbl"><tr><th>Capítulo</th><th>Título</th><th>Estado</th></tr><tr><td data-label="Capítulo">11</td><td data-label="Título">Pasajes inglés → español (9)</td><td data-label="Estado">En preparación</td></tr><tr><td data-label="Capítulo">12</td><td data-label="Título">Pasajes español → inglés (9)</td><td data-label="Estado">En preparación</td></tr></table><h3>Parte V · El examen y después</h3><table class="tbl"><tr><th>Capítulo</th><th>Título</th><th>Estado</th></tr><tr><td data-label="Capítulo">13</td><td data-label="Título">El examen: formato, reglas y calificación</td><td data-label="Estado">En preparación</td></tr><tr><td data-label="Capítulo">14</td><td data-label="Título">Estrategia y simulacros completos</td><td data-label="Estado">En preparación</td></tr><tr><td data-label="Capítulo">15</td><td data-label="Título">Después del examen y desarrollo profesional</td><td data-label="Estado">En preparación</td></tr></table><h3>Anexos</h3><ul><li>A · Glosario de equivalencia funcional</li><li>B · Categorías del Framework 2023 explicadas en español</li><li>C · Listas de verificación directas e inversas</li><li>D · Plantilla de registro personal de errores (fase Transfer de SMART)</li><li>E · Bibliografía Maestra</li></ul>
+                </div>
+            </section>
+            <section class="fold" id="metodo">
+                <button type="button" class="fold-h"><span><span class="num">03</span>El método de análisis</span><span class="ico" aria-hidden="true">&#9656;</span></button>
+                <div class="fold-b">
+                    <p>Cada pasaje de práctica se presenta con la misma ficha:</p><ol class="phases"><li><b>1. Instrucciones de traducción.</b> Público, propósito y medio, como en el examen real.</li><li><b>2. Texto fuente y tiempo sugerido.</b> Entre 225 y 275 palabras.</li><li><b>3. Traducción modelo.</b> Con las soluciones alternativas aceptables cuando existan.</li><li><b>4. Análisis frase por frase.</b> Cada problema con su código del Framework 2023 y un rango orientativo de gravedad.</li><li><b>5. Oportunidades de punto de calidad.</b> Soluciones que merecen reconocimiento.</li><li><b>6. Aplicación SMART.</b> Qué se observa, se mapea, se decide, se revisa y se transfiere.</li></ol><p><a href="pasaje-muestra.html">Ver el pasaje de muestra &rarr;</a></p>
+                </div>
+            </section>
+            <section class="fold" id="ediciones">
+                <button type="button" class="fold-h"><span><span class="num">04</span>Historia de la obra</span><span class="ico" aria-hidden="true">&#9656;</span></button>
+                <div class="fold-b">
+                    <table class="tbl"><tr><th>Fecha</th><th>Edición</th><th>Alcance</th></tr><tr><td data-label="Fecha">Junio de 2026</td><td data-label="Edición">Primera edición</td><td data-label="Alcance">10 capítulos, 18 pasajes analizados frase por frase, listas de verificación y glosario.</td></tr><tr><td data-label="Fecha">Junio de 2026</td><td data-label="Edición">Revisión multidisciplinaria</td><td data-label="Alcance">Plan de corrección: tono técnico, distinción entre norma, preferencia y error, referencias verificables.</td></tr><tr><td data-label="Fecha">Julio de 2026</td><td data-label="Edición">Edición corregida y aumentada</td><td data-label="Alcance">Introducción General, Parte I (Capítulos 01–03) y Bibliografía Maestra.</td></tr><tr><td data-label="Fecha">En preparación</td><td data-label="Edición">Edición definitiva</td><td data-label="Alcance">15 capítulos, 18 pasajes ampliados y reanalizados, simulacros completos y anexos.</td></tr></table>
+                </div>
+            </section>
+            <section class="fold" id="autor">
+                <button type="button" class="fold-h"><span><span class="num">05</span>Sobre el autor</span><span class="ico" aria-hidden="true">&#9656;</span></button>
+                <div class="fold-b">
+                    <p>El Dr.C. Cesar Cerezo Camacho es médico, investigador científico y lingüista especializado en traducción e interpretación médico-científica intercultural. Es Médico, Cirujano y Partero (BUAP), Maestro en Ciencias en Biotecnología Genómica y Doctor en Ciencias en Investigación Médica (IPN), y cuenta con la certificación CMI-Spanish (Certified Medical Interpreter) del National Board of Certification for Medical Interpreters.</p><p>Ha acompañado la práctica clínica con la docencia universitaria en metodología de la investigación y epidemiología. En esta obra traslada el rigor del método científico al examen de traducción de la ATA.</p>
+                </div>
+            </section>
+            <section class="fold" id="aviso">
+                <button type="button" class="fold-h"><span><span class="num">06</span>Aviso</span><span class="ico" aria-hidden="true">&#9656;</span></button>
+                <div class="fold-b">
+                    <p>La Guía es una obra de estudio independiente. No está afiliada, respaldada, patrocinada ni aprobada por la American Translators Association. Su uso no garantiza la aprobación del examen: el resultado depende de las competencias y del desempeño de cada candidato.</p><p class="note">&copy; 2026 Cesar Cerezo Camacho. Todos los derechos reservados.</p>
+                </div>
+            </section>
+        <nav class="pager" aria-label="Navegación entre páginas"><a href="index.html"><small>&larr; Anterior</small>Inicio</a><a href="ruta-ata.html" style="text-align:right"><small>Siguiente &rarr;</small>Ruta de preparación</a></nav>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p id="footer-p">&bull; &copy; 2026 Instituto Quimera. &bull; Centro de Investigación, Docencia, Servicio y Difusión. &bull; Dr.C. Cesar Cerezo Camacho. &bull; Todos los derechos reservados. &bull;</p>
+    </footer>
+
+    <script>
+        // Patrón de índice: cada encabezado es un disparador independiente; su contenido se despliega
+        // con efecto de tecleo carácter por carácter y termina con el cursor parpadeante.
+        (function () {
+            const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const BLOCKS = 'p, li, h3, th, td, .vol .k, .vol b, .vol small, .q-box, .links-grid a';
+            function cursorOff(sec) { sec.querySelectorAll('.tw-cursor').forEach((c) => c.remove()); }
+            function finish(sec) {
+                const st = sec._tw; if (!st) return; cancelAnimationFrame(st.raf);
+                st.nodes.forEach((n) => { n.node.nodeValue = n.text; });
+                sec.querySelectorAll('.tw-wait').forEach((b) => b.classList.remove('tw-wait'));
+                cursorOff(sec); const last = st.nodes.length ? st.nodes[st.nodes.length - 1].node : null;
+                if (last && last.parentNode) last.parentNode.insertBefore(st.cursor, last.nextSibling);
+                sec._tw = null; sec.classList.remove('typing');
+            }
+            function type(sec) {
+                const body = sec.querySelector('.fold-b'), nodes = [], blocks = [...body.querySelectorAll(BLOCKS)].filter((b) => !b.parentElement.closest(BLOCKS));
+                const w = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+                while (w.nextNode()) nodes.push({ node: w.currentNode, text: w.currentNode.nodeValue });
+                const cursor = document.createElement('span'); cursor.className = 'tw-cursor'; cursor.setAttribute('aria-hidden', 'true');
+                sec._tw = { nodes, cursor, raf: 0 }; if (reduce) { finish(sec); return; }
+                nodes.forEach((n) => { n.node.nodeValue = ''; }); blocks.forEach((b) => b.classList.add('tw-wait'));
+                sec.classList.add('typing'); let i = 0, c = 0;
+                const step = () => {
+                    let budget = 5;
+                    while (budget > 0 && i < nodes.length) {
+                        const n = nodes[i], blk = n.node.parentElement.closest(BLOCKS); if (blk) blk.classList.remove('tw-wait');
+                        const take = Math.min(budget, n.text.length - c); c += take; budget -= take; n.node.nodeValue = n.text.slice(0, c);
+                        n.node.parentNode.insertBefore(cursor, n.node.nextSibling);
+                        if (c >= n.text.length) { i++; c = 0; }
+                    }
+                    if (i < nodes.length) sec._tw.raf = requestAnimationFrame(step); else finish(sec);
+                };
+                sec._tw.raf = requestAnimationFrame(step);
+            }
+            document.documentElement.classList.add('js');
+            document.querySelectorAll('.fold').forEach((sec) => {
+                const btn = sec.querySelector('.fold-h');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.addEventListener('click', () => {
+                    if (sec._tw) { finish(sec); return; }                        // un segundo clic completa el texto al instante
+                    if (sec.classList.contains('open')) { sec.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); cursorOff(sec); return; }
+                    document.querySelectorAll('.fold .tw-cursor').forEach((c) => c.remove());
+                    sec.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); type(sec);
+                });
+            });
+            const h = location.hash && document.querySelector(location.hash + '.fold'); if (h) h.querySelector('.fold-h').click();
+        })();
+        // Script de autocorrección dinámica del año actual en el footer
+        document.addEventListener('DOMContentLoaded', () => {
+            const footerP = document.getElementById('footer-p');
+            if (footerP) footerP.innerHTML = footerP.innerHTML.replace('2026', new Date().getFullYear());
+        });
+    </script>
+
+</body>
+</html>
