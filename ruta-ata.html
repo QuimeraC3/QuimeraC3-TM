@@ -369,6 +369,7 @@
     <footer>
         <p id="footer-p">&bull; &copy; 2026 Instituto Quimera. &bull; Centro de Investigación, Docencia, Servicio y Difusión. &bull; Dr.C. Cesar Cerezo Camacho. &bull; Todos los derechos reservados. &bull;</p>
     </footer>
+    <script>/* año del pie */(function(){var y=String(new Date().getFullYear()),re=/(\u00a9\s*)20\d\d(?=\s*Instituto Quimera)/;document.querySelectorAll("footer, footer *").forEach(function(e){var a=e.getAttribute&&e.getAttribute("data-text");if(a&&re.test(a))e.setAttribute("data-text",a.replace(re,"$1"+y));e.childNodes.forEach(function(n){if(n.nodeType===3&&re.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(re,"$1"+y);});});})();</script>
 
     <script>
         // Patrón de índice: cada encabezado es un disparador independiente; su contenido se despliega
@@ -425,5 +426,6 @@
         });
     </script>
 
+    <script src="https://quimerac3.github.io/assets/qx-sitio.js" defer></script>
 </body>
 </html>
